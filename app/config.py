@@ -30,8 +30,8 @@ class Settings:
         os.getenv("SYNTHETIC_DIR", str(BASE_DIR / "data" / "synthetic"))
     )
 
-    # LLM configuration
-    mock_llm: bool = os.getenv("MOCK_LLM", "false").lower() in ("1", "true", "yes")
+    # LLM configuration (MOCK_LLM=true default for deterministic offline dev/testing)
+    mock_llm: bool = os.getenv("MOCK_LLM", "true").lower() in ("1", "true", "yes")
     ollama_base_url: str = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
     ollama_model: str = os.getenv("OLLAMA_MODEL", "qwen2.5:7b-instruct")
     enable_cloud_fallback: bool = os.getenv("ENABLE_CLOUD_FALLBACK", "false").lower() in (
@@ -60,7 +60,7 @@ def get_settings() -> Settings:
             os.getenv("SOURCE_REGISTER_PATH", str(BASE_DIR / "data" / "source_register.csv"))
         ),
         synthetic_dir=Path(os.getenv("SYNTHETIC_DIR", str(BASE_DIR / "data" / "synthetic"))),
-        mock_llm=os.getenv("MOCK_LLM", "false").lower() in ("1", "true", "yes"),
+        mock_llm=os.getenv("MOCK_LLM", "true").lower() in ("1", "true", "yes"),
         ollama_base_url=os.getenv("OLLAMA_BASE_URL", "http://localhost:11434"),
         ollama_model=os.getenv("OLLAMA_MODEL", "qwen2.5:7b-instruct"),
         enable_cloud_fallback=os.getenv("ENABLE_CLOUD_FALLBACK", "false").lower()

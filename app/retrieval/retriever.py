@@ -144,16 +144,18 @@ class RetrievalStore:
         self._bm25 = BM25Okapi(tokenized_corpus)
 
     def upsert_document_chunks(self, doc_id: str, chunks: list[DocumentChunk]) -> int:
-        """Atomically replace all chunks for `doc_id` in ChromaDB and BM25 index."""
-        with self._lock:
-            # Remove stale chunks for this doc_id first (supports re-ingesting updated doc versions)
-            existing = self._collection.get(where={"doc_id": doc_id})
-            if existing and existing.get("ids"):
-                self._collection.delete(ids=existing["ids"])
-                for old_id in existing["ids"]:
-                    self._records_by_id.pop(old_id, None)
+        """Atomically replace all chunks for `doc_id` in ChromaDB and BM25 index.
 
+        Computes embeddings BEFORE deleting stale chunks so an embedding failure
+        never leaves an inconsistent partially-deleted index.
+        """
+        with self._lock:
             if not chunks:
+                existing = self._collection.get(where={"doc_id": doc_id})
+                if existing and existing.get("ids"):
+                    self._collection.delete(ids=existing["ids"])
+                    for old_id in existing["ids"]:
+                        self._records_by_id.pop(old_id, None)
                 self._persist_bm25_to_disk()
                 self._rebuild_bm25_index()
                 return 0
@@ -161,7 +163,14 @@ class RetrievalStore:
             ids = [c.chunk_id for c in chunks]
             texts = [c.text for c in chunks]
             metadatas = [c.to_metadata() for c in chunks]
+            # Compute embeddings first so any error aborts before mutating Chroma/BM25
             embeddings = self.embedder.embed_documents(texts)
+
+            existing = self._collection.get(where={"doc_id": doc_id})
+            if existing and existing.get("ids"):
+                self._collection.delete(ids=existing["ids"])
+                for old_id in existing["ids"]:
+                    self._records_by_id.pop(old_id, None)
 
             self._collection.upsert(
                 ids=ids,

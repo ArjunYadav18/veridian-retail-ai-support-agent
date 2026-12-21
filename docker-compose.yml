@@ -1,0 +1,46 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: veridian-retail-api
+    ports:
+      - "8000:8000"
+    environment:
+      MOCK_LLM: "${MOCK_LLM:-true}"
+      OLLAMA_BASE_URL: "${OLLAMA_BASE_URL:-http://host.docker.internal:11434}"
+      OLLAMA_MODEL: "${OLLAMA_MODEL:-qwen2.5:7b-instruct}"
+      EMBEDDING_MODEL: "${EMBEDDING_MODEL:-BAAI/bge-small-en-v1.5}"
+      RETRIEVAL_MODE: "${RETRIEVAL_MODE:-hybrid}"
+      ADMIN_API_KEY: "${ADMIN_API_KEY:-veridian-admin-dev-key}"
+      SQLITE_PATH: "/app/data/sqlite/retail_support.db"
+      CHROMA_DIR: "/app/data/chroma"
+      DOCUMENTS_DIR: "/app/data/documents"
+      SOURCE_REGISTER_PATH: "/app/data/source_register.csv"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./data/sqlite:/app/data/sqlite
+      - ./data/chroma:/app/data/chroma
+      - ./data/documents:/app/data/documents
+      - ./data/source_register.csv:/app/data/source_register.csv
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  ui:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: veridian-retail-ui
+    command: ["streamlit", "run", "ui/app.py", "--server.port", "8501", "--server.address", "0.0.0.0", "--server.headless", "true"]
+    ports:
+      - "8501:8501"
+    environment:
+      API_BASE_URL: "http://api:8000"
+    depends_on:
+      api:
+        condition: service_healthy

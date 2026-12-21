@@ -103,8 +103,12 @@ def ingest_document(
     pages = parse_document(file_path)
     ocr_used = any(p.ocr_used for p in pages)
 
-    # 2. Chunk document
+    # 2. Chunk document (fail early before touching SQLite/ChromaDB if unreadable/empty)
     section_chunks = chunk_section_aware(pages, metadata)
+    if not section_chunks:
+        raise ValueError(
+            f"Document {doc_id} yielded zero indexable text chunks; aborting ingestion."
+        )
     fixed_chunks = chunk_fixed_size(pages, metadata) if dense_baseline_store is not None else []
 
     # 3. Validate rules BEFORE committing SQLite transaction
@@ -148,7 +152,9 @@ def ingest_document(
             raw_candidates, metadata, section_chunks
         )
 
-    # 4. Persist source metadata + validated rules + pending review candidates in SQLite
+    # 4. Atomic cross-store write: hold SQLite transaction open while indexing ChromaDB + BM25.
+    #    If vector/lexical indexing fails, SQLite rolls back automatically and source_register.csv
+    #    is never modified — preventing partial ingestion across stores.
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     with get_connection(db_path) as conn:
         conn.execute(
@@ -255,14 +261,14 @@ def ingest_document(
                 }
             )
 
-    # 5. Update source_register.csv if path provided
+        # 5. Index chunks into ChromaDB + BM25 BEFORE committing SQLite transaction
+        chunks_indexed = hybrid_store.upsert_document_chunks(doc_id, section_chunks)
+        if dense_baseline_store is not None:
+            dense_baseline_store.upsert_document_chunks(doc_id, fixed_chunks)
+
+    # 6. Update source_register.csv ONLY after both SQLite commit and ChromaDB/BM25 succeeded
     if source_register_csv is not None:
         _upsert_source_csv(Path(source_register_csv), metadata)
-
-    # 6. Atomically index chunks into ChromaDB + BM25 (immediate availability, no restart)
-    chunks_indexed = hybrid_store.upsert_document_chunks(doc_id, section_chunks)
-    if dense_baseline_store is not None:
-        dense_baseline_store.upsert_document_chunks(doc_id, fixed_chunks)
 
     return IngestResult(
         doc_id=doc_id,
