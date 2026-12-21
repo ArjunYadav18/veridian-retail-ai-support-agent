@@ -419,7 +419,9 @@ def format_deterministic_tool_answer(
             )
             ans = (
                 f"Yes, you can return {elig['product_name']} from order {elig['order_id']}. "
-                f"Your calculated refund is {ref['refund_amount']:.2f} INR.{appr_note}{upcoming_suffix}"
+                f"Your calculated refund is {ref['refund_amount']:.2f} INR "
+                f"(net paid {ref['gross_amount']:.2f} - restocking fee {ref['restocking_fee']:.2f} "
+                f"- reverse shipping {ref['reverse_shipping_fee']:.2f}).{appr_note}{upcoming_suffix}"
             )
             expl = (
                 f"Delivered {elig['days_since_delivery']} days ago; the active {elig['category']} "

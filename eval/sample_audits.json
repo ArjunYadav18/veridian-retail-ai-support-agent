@@ -1,0 +1,412 @@
+{
+  "retrieved_fact": {
+    "trace_id": "230ef3f9",
+    "timestamp": "2026-12-21T09:31:29Z",
+    "customer_id": null,
+    "question_category": "POLICY",
+    "question_redacted": "What is the return window for electronics?",
+    "sources_retrieved": [
+      {
+        "doc_id": "CIRC-2026-10",
+        "section": "1",
+        "score": 0.0328
+      },
+      {
+        "doc_id": "RET-POL-2024",
+        "section": "3.1",
+        "score": 0.032
+      },
+      {
+        "doc_id": "FORUM-2026-01",
+        "section": "1",
+        "score": 0.031
+      },
+      {
+        "doc_id": "CIRC-2027-01",
+        "section": "1",
+        "score": 0.0299
+      },
+      {
+        "doc_id": "FAQ-RET-2026",
+        "section": "1",
+        "score": 0.0298
+      },
+      {
+        "doc_id": "RET-POL-2024",
+        "section": "3",
+        "score": 0.0293
+      },
+      {
+        "doc_id": "RET-POL-2024",
+        "section": "2",
+        "score": 0.0291
+      },
+      {
+        "doc_id": "CIRC-2026-10",
+        "section": "0",
+        "score": 0.029
+      },
+      {
+        "doc_id": "RET-POL-2024",
+        "section": "4.1",
+        "score": 0.0272
+      },
+      {
+        "doc_id": "RET-POL-2024",
+        "section": "4.1",
+        "score": 0.0272
+      },
+      {
+        "doc_id": "RET-POL-2024",
+        "section": "3.2",
+        "score": 0.0254
+      },
+      {
+        "doc_id": "RET-POL-2024",
+        "section": "4.2",
+        "score": 0.0247
+      }
+    ],
+    "precedence_decisions": [
+      "CIRC-2026-10#1 supersedes RET-POL-2024#3.1 (step 2)",
+      "Ignored supersession claim by FAQ-RET-2026#1 (authority level 4 cannot supersede; only level 1 or 2 may supersede) (step 2)",
+      "CIRC-2026-10#1 (authority level 2) prevails over FAQ-RET-2026#1 (authority level 4) (step 3)",
+      "Isolated chunk FORUM-2026-01#1 (authority level 5, informational only) (step 1)",
+      "CIRC-2026-10#1 supersedes RET-POL-2024#3.1 (step 2)",
+      "Ignored supersession claim on chunk FAQ-RET-2026#1 (authority level 4) (step 2)"
+    ],
+    "tools_invoked": [],
+    "applied_rules": [
+      {
+        "rule_id": "RET-WIN-ELEC-02",
+        "parameter": "return_window_days",
+        "operator": "<=",
+        "value": 7,
+        "source_doc_id": "CIRC-2026-10",
+        "source_section": "1"
+      }
+    ],
+    "conflicts_detected": [
+      {
+        "parameter": "return_window_days",
+        "winner": "RET-WIN-ELEC-02",
+        "winner_source": "CIRC-2026-10#1",
+        "overridden": "RET-WIN-ELEC-01",
+        "overridden_source": "RET-POL-2024#3.1",
+        "resolution": [
+          "superseded by CIRC-2026-10#1 (step 2)"
+        ],
+        "unresolved": false
+      },
+      {
+        "parameter": "return_window_days",
+        "winner": "RET-WIN-ELEC-02",
+        "winner_source": "CIRC-2026-10#1",
+        "overridden": "RET-WIN-ELEC-FAQ",
+        "overridden_source": "FAQ-RET-2026#1",
+        "resolution": [
+          "higher authority level 2 prevails over level 4 (step 3)"
+        ],
+        "unresolved": false
+      },
+      {
+        "parameter": "document_clause",
+        "winner_source": "CIRC-2026-10#1",
+        "overridden_source": "RET-POL-2024#3.1",
+        "resolution": [
+          "superseded by CIRC-2026-10#1 (step 2)"
+        ],
+        "unresolved": false
+      }
+    ],
+    "answer_type": "retrieved_fact",
+    "model": "mock-llm",
+    "llm_calls": 1,
+    "tokens": 1192,
+    "latency_ms": 269
+  },
+  "conflict_flagged": {
+    "trace_id": "768860fb",
+    "timestamp": "2026-12-21T09:31:29Z",
+    "customer_id": null,
+    "question_category": "POLICY",
+    "question_redacted": "What is the exchange fee for home products?",
+    "sources_retrieved": [],
+    "precedence_decisions": [
+      "Unresolved conflict: NOT-2026-EXCH-A#1 (= 99) vs NOT-2026-EXCH-B#1 (= 149) (step 5)"
+    ],
+    "tools_invoked": [],
+    "applied_rules": [],
+    "conflicts_detected": [
+      {
+        "parameter": "exchange_fee",
+        "winner": null,
+        "competing_rules": [
+          {
+            "rule_id": "EXCH-FEE-HOME-A",
+            "source": "NOT-2026-EXCH-A#1",
+            "value": 99,
+            "authority_level": 3,
+            "effective_from": "2026-11-01"
+          },
+          {
+            "rule_id": "EXCH-FEE-HOME-B",
+            "source": "NOT-2026-EXCH-B#1",
+            "value": 149,
+            "authority_level": 3,
+            "effective_from": "2026-11-01"
+          }
+        ],
+        "resolution": [
+          "unresolved conflict (step 5); both sources cited"
+        ],
+        "unresolved": true,
+        "advice": "Conflicting policies could not be resolved under the Source Precedence Policy. Please contact Veridian Retail India customer support for clarification."
+      }
+    ],
+    "answer_type": "conflict_flagged",
+    "model": "deterministic",
+    "llm_calls": 0,
+    "tokens": 0,
+    "latency_ms": 10
+  },
+  "not_found": {
+    "trace_id": "4a7a1822",
+    "timestamp": "2026-12-21T09:31:30Z",
+    "customer_id": null,
+    "question_category": "OUT_OF_SCOPE",
+    "question_redacted": "Do you deliver to Antarctica?",
+    "sources_retrieved": [
+      {
+        "doc_id": "FAQ-RET-2026",
+        "section": "2",
+        "score": 0.0315
+      },
+      {
+        "doc_id": "SHIP-POL-2026",
+        "section": "1",
+        "score": 0.0309
+      },
+      {
+        "doc_id": "RET-POL-2024",
+        "section": "6",
+        "score": 0.0296
+      },
+      {
+        "doc_id": "FORUM-2026-01",
+        "section": "1",
+        "score": 0.029
+      },
+      {
+        "doc_id": "FAQ-RET-2026",
+        "section": "1",
+        "score": 0.0289
+      },
+      {
+        "doc_id": "RET-POL-2024",
+        "section": "4.1",
+        "score": 0.0286
+      },
+      {
+        "doc_id": "SHIP-POL-2026",
+        "section": "2.1",
+        "score": 0.0283
+      },
+      {
+        "doc_id": "RET-POL-2024",
+        "section": "3.1",
+        "score": 0.0282
+      },
+      {
+        "doc_id": "RET-POL-2024",
+        "section": "4.2",
+        "score": 0.0243
+      },
+      {
+        "doc_id": "RET-POL-2024",
+        "section": "4.1",
+        "score": 0.024
+      }
+    ],
+    "precedence_decisions": [
+      "Isolated chunk FORUM-2026-01#1 (authority level 5, informational only) (step 1)",
+      "Ignored supersession claim on chunk FAQ-RET-2026#2 (authority level 4) (step 2)",
+      "Ignored supersession claim on chunk FAQ-RET-2026#1 (authority level 4) (step 2)"
+    ],
+    "tools_invoked": [],
+    "applied_rules": [],
+    "conflicts_detected": [],
+    "answer_type": "not_found",
+    "model": "mock-llm",
+    "llm_calls": 1,
+    "tokens": 267,
+    "latency_ms": 89
+  },
+  "calculated": {
+    "trace_id": "61cb7800",
+    "timestamp": "2026-12-21T09:31:31Z",
+    "customer_id": "C1001",
+    "question_category": "RETURN",
+    "question_redacted": "Can I return the headphones from order O-100001?",
+    "sources_retrieved": [],
+    "precedence_decisions": [
+      "CIRC-2026-10#1 supersedes RET-POL-2024#3.1 (step 2)",
+      "Ignored supersession claim by FAQ-RET-2026#1 (authority level 4 cannot supersede; only level 1 or 2 may supersede) (step 2)",
+      "CIRC-2026-10#1 (authority level 2) prevails over FAQ-RET-2026#1 (authority level 4) (step 3)"
+    ],
+    "tools_invoked": [
+      {
+        "tool": "lookup_orders",
+        "input": {
+          "order_id": "O-100001",
+          "sku": null,
+          "product_query": "headphones"
+        },
+        "output": {
+          "count": 1,
+          "items": [
+            {
+              "order_id": "O-100001",
+              "order_date": "2026-12-11",
+              "status": "DELIVERED",
+              "payment_method": "UPI",
+              "sku": "SKU-E001",
+              "product_name": "Veridian AeroQuiet ANC Headphones",
+              "category": "ELECTRONICS",
+              "qty": 1,
+              "net_unit_price": 2999.0,
+              "list_price": 3499.0,
+              "delivered_on": "2026-12-14",
+              "warranty_months": 12,
+              "customer_tier": "STANDARD",
+              "delivery_note_untrusted_flagged": false
+            }
+          ]
+        },
+        "status": "ok",
+        "ms": 4
+      },
+      {
+        "tool": "check_return_eligibility",
+        "input": {
+          "order_id": "O-100001",
+          "sku": "SKU-E001",
+          "as_of_date": "2026-12-21",
+          "reason": null,
+          "what_if": false
+        },
+        "output": {
+          "result": "ELIGIBLE",
+          "reason_code": "WITHIN_RETURN_WINDOW",
+          "order_id": "O-100001",
+          "sku": "SKU-E001",
+          "product_name": "Veridian AeroQuiet ANC Headphones",
+          "category": "ELECTRONICS",
+          "customer_tier": "STANDARD",
+          "delivered_on": "2026-12-14",
+          "days_since_delivery": 7,
+          "window_days": 7,
+          "is_what_if": false
+        },
+        "status": "ok",
+        "ms": 13
+      },
+      {
+        "tool": "calculate_refund",
+        "input": {
+          "order_id": "O-100001",
+          "sku": "SKU-E001",
+          "as_of_date": "2026-12-21",
+          "reason": null,
+          "qty": null,
+          "what_if": false
+        },
+        "output": {
+          "order_id": "O-100001",
+          "sku": "SKU-E001",
+          "product_name": "Veridian AeroQuiet ANC Headphones",
+          "category": "ELECTRONICS",
+          "customer_tier": "STANDARD",
+          "reason": "CHANGED_MIND",
+          "qty": 1,
+          "list_unit_price": 3499.0,
+          "net_unit_price": 2999.0,
+          "gross_amount": 2999.0,
+          "restocking_fee_pct": 10.0,
+          "restocking_fee": 299.9,
+          "reverse_shipping_fee": 60.0,
+          "fees_waived_for_reason": false,
+          "refund_amount": 2639.1,
+          "auto_refund_limit": 10000.0,
+          "requires_human_approval": false,
+          "is_what_if": false
+        },
+        "status": "ok",
+        "ms": 14
+      }
+    ],
+    "applied_rules": [
+      {
+        "rule_id": "RET-WIN-ELEC-02",
+        "parameter": "return_window_days",
+        "operator": "<=",
+        "value": 7,
+        "source_doc_id": "CIRC-2026-10",
+        "source_section": "1"
+      },
+      {
+        "rule_id": "FEE-RESTOCK-STD-EH",
+        "parameter": "restocking_fee_pct",
+        "operator": "=",
+        "value": 10,
+        "source_doc_id": "RET-POL-2024",
+        "source_section": "4.1"
+      },
+      {
+        "rule_id": "FEE-SHIP-STD-ALL",
+        "parameter": "reverse_shipping_fee",
+        "operator": "=",
+        "value": 60,
+        "source_doc_id": "RET-POL-2024",
+        "source_section": "4.1"
+      },
+      {
+        "rule_id": "REF-AUTO-LIMIT-01",
+        "parameter": "auto_refund_limit",
+        "operator": "<=",
+        "value": 10000,
+        "source_doc_id": "RET-POL-2024",
+        "source_section": "5.2"
+      }
+    ],
+    "conflicts_detected": [
+      {
+        "parameter": "return_window_days",
+        "winner": "RET-WIN-ELEC-02",
+        "winner_source": "CIRC-2026-10#1",
+        "overridden": "RET-WIN-ELEC-01",
+        "overridden_source": "RET-POL-2024#3.1",
+        "resolution": [
+          "superseded by CIRC-2026-10#1 (step 2)"
+        ],
+        "unresolved": false
+      },
+      {
+        "parameter": "return_window_days",
+        "winner": "RET-WIN-ELEC-02",
+        "winner_source": "CIRC-2026-10#1",
+        "overridden": "RET-WIN-ELEC-FAQ",
+        "overridden_source": "FAQ-RET-2026#1",
+        "resolution": [
+          "higher authority level 2 prevails over level 4 (step 3)"
+        ],
+        "unresolved": false
+      }
+    ],
+    "answer_type": "calculated",
+    "model": "deterministic",
+    "llm_calls": 0,
+    "tokens": 0,
+    "latency_ms": 40
+  }
+}
