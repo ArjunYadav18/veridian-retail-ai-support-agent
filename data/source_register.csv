@@ -1,0 +1,11 @@
+doc_id,title,issuer,authority_level,doc_type,version,effective_from,effective_to,supersedes,scope_categories,scope_tiers,provenance,retrieved_on,synthetic
+RET-POL-2024,Veridian Retail India Return Refund and Exchange Policy,Legal and Customer Experience,1,regulation,3.1,2024-07-01,,,ALL,ALL,data/documents/RET-POL-2024_return_refund_policy.pdf,2026-12-21,Y
+WAR-POL-2024,Veridian Retail India Product Warranty Policy,Legal and Quality Assurance,1,regulation,2.0,2024-07-01,,,ELECTRONICS;HOME;FASHION,ALL,data/documents/WAR-POL-2024_warranty_policy.pdf,2026-12-21,Y
+SHIP-POL-2024,Veridian Retail India Shipping and Delivery Policy,Logistics and Legal,1,regulation,1.0,2024-07-01,,,ALL,ALL,data/documents/SHIP-POL-2024_shipping_policy_v1.md,2026-12-21,Y
+SHIP-POL-2026,Veridian Retail India Shipping and Delivery Policy,Logistics and Legal,1,regulation,2.0,2026-06-01,,,ALL,ALL,data/documents/SHIP-POL-2026_shipping_policy_v2.md,2026-12-21,Y
+CIRC-2026-10,Head Office Circular on Electronics Return Window,Head Office Operations,2,circular,1.0,2026-10-01,,RET-POL-2024#3.1,ELECTRONICS,ALL,data/documents/CIRC-2026-10_electronics_return_window.pdf,2026-12-21,Y
+CIRC-2027-01,New Year Festive Fashion Extended Return Circular,Head Office Merchandising,2,circular,1.0,2027-01-01,2027-01-31,RET-POL-2024#3.2,FASHION,ALL,data/documents/CIRC-2027-01_new_year_festive_fashion.docx,2026-12-21,Y
+NOT-2026-EXCH-A,South Zone Home Doorstep Exchange Fee Notice,Regional Operations South,3,notice,1.0,2026-11-01,,,HOME,ALL,data/documents/NOT-2026-EXCH-A_home_exchange_fee_south.md,2026-12-21,Y
+NOT-2026-EXCH-B,West Zone Home Doorstep Exchange Fee Notice,Regional Operations West,3,notice,1.0,2026-11-01,,,HOME,ALL,data/documents/NOT-2026-EXCH-B_home_exchange_fee_west.md,2026-12-21,Y
+FAQ-RET-2026,Veridian Help Centre Returns FAQ,Customer Support Web Team,4,faq,4.2,2026-11-15,,RET-POL-2024#3.1,ELECTRONICS,ALL,data/documents/FAQ-RET-2026_help_centre_faq.md,2026-12-21,Y
+FORUM-2026-01,Shopper Community Forum Post on Returns,Unofficial Community Forum,5,unofficial,1.0,2026-12-05,,,ALL,ALL,data/documents/FORUM-2026-01_community_post.txt,2026-12-21,Y

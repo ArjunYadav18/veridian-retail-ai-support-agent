@@ -1,0 +1,23 @@
+rule_id,description,parameter,operator,value,scope_categories,scope_tiers,effective_from,effective_to,source_doc_id,source_section
+RET-WIN-ELEC-01,Standard electronics return window of 10 days from delivery,return_window_days,<=,10,ELECTRONICS,ALL,2024-07-01,,RET-POL-2024,3.1
+RET-WIN-ELEC-02,Head-office circular shortening electronics return window to 7 days,return_window_days,<=,7,ELECTRONICS,ALL,2026-10-01,,CIRC-2026-10,1
+RET-WIN-ELEC-FAQ,Help-centre FAQ erroneously stating 15-day electronics return window,return_window_days,<=,15,ELECTRONICS,ALL,2026-11-15,,FAQ-RET-2026,1
+RET-WIN-FASH-01,Standard fashion return window of 30 days from delivery,return_window_days,<=,30,FASHION,ALL,2024-07-01,,RET-POL-2024,3.2
+RET-WIN-FASH-2027,Upcoming New Year festive fashion return window of 45 days,return_window_days,<=,45,FASHION,ALL,2027-01-01,2027-01-31,CIRC-2027-01,1
+RET-WIN-HOME-01,Standard home category return window of 14 days from delivery,return_window_days,<=,14,HOME,ALL,2024-07-01,,RET-POL-2024,3.3
+RET-WIN-BEAU-01,Beauty return window of 7 days for unopened sealed products,return_window_days,<=,7,BEAUTY,ALL,2024-07-01,,RET-POL-2024,3.4
+RET-WIN-GROC-01,Grocery items have 0-day return window (non-returnable),return_window_days,=,0,GROCERY,ALL,2024-07-01,,RET-POL-2024,3.5
+NON-RET-GROC-01,Grocery category is non-returnable after delivery,non_returnable,=,true,GROCERY,ALL,2024-07-01,,RET-POL-2024,3.5
+FEE-RESTOCK-STD-EH,Restocking fee of 10% for Standard tier Electronics and Home change-of-mind returns,restocking_fee_pct,=,10,ELECTRONICS;HOME,STANDARD,2024-07-01,,RET-POL-2024,4.1
+FEE-RESTOCK-GOLD-EH,Restocking fee of 5% for Gold tier Electronics and Home change-of-mind returns,restocking_fee_pct,=,5,ELECTRONICS;HOME,GOLD,2024-07-01,,RET-POL-2024,4.1
+FEE-RESTOCK-PLAT-EH,Restocking fee waived (0%) for Platinum tier Electronics and Home returns,restocking_fee_pct,=,0,ELECTRONICS;HOME,PLATINUM,2024-07-01,,RET-POL-2024,4.1
+FEE-RESTOCK-FB-ALL,Restocking fee of 0% for Fashion and Beauty returns across all tiers,restocking_fee_pct,=,0,FASHION;BEAUTY,ALL,2024-07-01,,RET-POL-2024,4.1
+FEE-SHIP-STD-ALL,Reverse pickup shipping fee of 60 INR for Standard tier change-of-mind returns,reverse_shipping_fee,=,60,ALL,STANDARD,2024-07-01,,RET-POL-2024,4.1
+FEE-SHIP-GP-ALL,Reverse pickup shipping fee waived (0 INR) for Gold and Platinum members,reverse_shipping_fee,=,0,ALL,GOLD;PLATINUM,2024-07-01,,RET-POL-2024,4.1
+REF-AUTO-LIMIT-01,Maximum refund amount eligible for automatic approval without human review (10000 INR),auto_refund_limit,<=,10000,ALL,ALL,2024-07-01,,RET-POL-2024,5.2
+WAR-EXT-PLAT-01,Additional 6 months extended warranty on Electronics for Platinum tier members,warranty_extension_months,=,6,ELECTRONICS,PLATINUM,2024-07-01,,WAR-POL-2024,4
+WAR-EXT-SG-01,No extended warranty beyond base product warranty for Standard and Gold tiers,warranty_extension_months,=,0,ELECTRONICS,STANDARD;GOLD,2024-07-01,,WAR-POL-2024,4
+SHIP-FREE-MIN-24,Minimum order value of 999 INR for free standard shipping (2024 policy),free_shipping_min_order,>=,999,ALL,ALL,2024-07-01,,SHIP-POL-2024,2.1
+SHIP-FREE-MIN-26,Minimum order value of 499 INR for free standard shipping (2026 policy),free_shipping_min_order,>=,499,ALL,ALL,2026-06-01,,SHIP-POL-2026,2.1
+EXCH-FEE-HOME-A,Home doorstep exchange convenience fee of 99 INR (South Zone notice),exchange_fee,=,99,HOME,ALL,2026-11-01,,NOT-2026-EXCH-A,1
+EXCH-FEE-HOME-B,Home doorstep exchange convenience fee of 149 INR (West Zone notice),exchange_fee,=,149,HOME,ALL,2026-11-01,,NOT-2026-EXCH-B,1
