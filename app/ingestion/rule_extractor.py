@@ -39,6 +39,7 @@ PARAMETER_SPECS: dict[str, tuple[str, float | None, float | None, set[str]]] = {
     "warranty_extension_months": ("int", 0, 120, {"="}),
     "free_shipping_min_order": ("float", 0.0, 100_000.0, {">=", "="}),
     "exchange_fee": ("float", 0.0, 10_000.0, {"=", "<="}),
+    "fee_waiver_reasons": ("enum_list", None, None, {"in", "="}),
 }
 
 
@@ -373,6 +374,11 @@ def validate_rule_candidate(
         elif val_type == "bool":
             if candidate.value.lower() not in ("true", "false"):
                 errors.append(f"Expected boolean ('true'/'false') for {candidate.parameter}, got {candidate.value!r}.")
+        elif val_type == "enum_list":
+            tokens = [t.strip().upper() for t in candidate.value.split(";") if t.strip()]
+            valid_reasons = {"DEFECTIVE", "DAMAGED", "WRONG_ITEM", "CHANGED_MIND"}
+            if not tokens or any(t not in valid_reasons for t in tokens):
+                errors.append(f"Invalid reason tokens for {candidate.parameter}: {candidate.value!r}.")
 
     # 5. Scope validation
     cat_tokens = [c.strip().upper() for c in candidate.scope_categories.split(";") if c.strip()]

@@ -14,6 +14,7 @@ FEE-RESTOCK-PLAT-EH,Restocking fee waived (0%) for Platinum tier Electronics and
 FEE-RESTOCK-FB-ALL,Restocking fee of 0% for Fashion and Beauty returns across all tiers,restocking_fee_pct,=,0,FASHION;BEAUTY,ALL,2024-07-01,,RET-POL-2024,4.1
 FEE-SHIP-STD-ALL,Reverse pickup shipping fee of 60 INR for Standard tier change-of-mind returns,reverse_shipping_fee,=,60,ALL,STANDARD,2024-07-01,,RET-POL-2024,4.1
 FEE-SHIP-GP-ALL,Reverse pickup shipping fee waived (0 INR) for Gold and Platinum members,reverse_shipping_fee,=,0,ALL,GOLD;PLATINUM,2024-07-01,,RET-POL-2024,4.1
+FEE-WAIVER-DEFECT-01,Restocking and reverse shipping fees waived for defective damaged or wrong items,fee_waiver_reasons,in,DEFECTIVE;DAMAGED;WRONG_ITEM,ALL,ALL,2024-07-01,,RET-POL-2024,4.2
 REF-AUTO-LIMIT-01,Maximum refund amount eligible for automatic approval without human review (10000 INR),auto_refund_limit,<=,10000,ALL,ALL,2024-07-01,,RET-POL-2024,5.2
 WAR-EXT-PLAT-01,Additional 6 months extended warranty on Electronics for Platinum tier members,warranty_extension_months,=,6,ELECTRONICS,PLATINUM,2024-07-01,,WAR-POL-2024,4
 WAR-EXT-SG-01,No extended warranty beyond base product warranty for Standard and Gold tiers,warranty_extension_months,=,0,ELECTRONICS,STANDARD;GOLD,2024-07-01,,WAR-POL-2024,4
