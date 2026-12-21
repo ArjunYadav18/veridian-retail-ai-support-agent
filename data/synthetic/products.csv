@@ -1,0 +1,26 @@
+sku,name,category,price,warranty_months
+SKU-E001,Veridian AeroQuiet ANC Headphones,ELECTRONICS,3499.0,12
+SKU-E002,Veridian PulseBuds Pro Earbuds,ELECTRONICS,2499.0,12
+SKU-E003,Veridian UltraBook 14 Laptop,ELECTRONICS,58999.0,24
+SKU-E004,Veridian BrewSmart Electric Kettle,ELECTRONICS,2199.0,12
+SKU-E005,Veridian VoltMax 20000mAh Power Bank,ELECTRONICS,1799.0,6
+SKU-E006,Veridian ChronoFit Smartwatch,ELECTRONICS,6999.0,12
+SKU-F001,Veridian LoomCraft Cotton Kurta,FASHION,1499.0,0
+SKU-F002,Veridian StrideLite Running Shoes,FASHION,3299.0,0
+SKU-F003,Veridian UrbanWeave Denim Jacket,FASHION,2799.0,0
+SKU-F004,Veridian SilkBlend Festive Saree,FASHION,4599.0,0
+SKU-F005,Veridian TerraCanvas Laptop Backpack,FASHION,1999.0,6
+SKU-H001,Veridian CopperCore Pressure Cooker 5L,HOME,2899.0,24
+SKU-H002,Veridian PureAir HEPA Air Purifier,HOME,12999.0,24
+SKU-H003,Veridian CloudCotton Bedsheet Set,HOME,1699.0,0
+SKU-H004,Veridian CeramicCraft Dinner Set 18pc,HOME,3999.0,0
+SKU-H005,Veridian LuminaDesk LED Study Lamp,HOME,1299.0,12
+SKU-B001,Veridian Botanica Vitamin C Serum 30ml,BEAUTY,899.0,0
+SKU-B002,Veridian SunShield SPF50 Gel 50g,BEAUTY,649.0,0
+SKU-B003,Veridian ArganGlow Hair Mask 200ml,BEAUTY,799.0,0
+SKU-B004,Veridian VelvetTint Matte Lip Kit,BEAUTY,1199.0,0
+SKU-B005,Veridian HydraMist Rose Toner 150ml,BEAUTY,499.0,0
+SKU-G001,Veridian Organic Assam Tea 500g,GROCERY,499.0,0
+SKU-G002,Veridian ColdPressed Groundnut Oil 1L,GROCERY,420.0,0
+SKU-G003,Veridian Himalayan Wild Honey 500g,GROCERY,599.0,0
+SKU-G004,Veridian Roasted California Almonds 500g,GROCERY,699.0,0
